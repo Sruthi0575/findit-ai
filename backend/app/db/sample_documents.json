@@ -1,0 +1,183 @@
+{
+  "users": [
+    {
+      "_id": { "$oid": "67a100000000000000000001" },
+      "fullName": "Maya Lin",
+      "email": "maya.lin@campus.edu",
+      "passwordHash": "<scrypt_salt>:<scrypt_hex_digest>",
+      "role": "student",
+      "campusId": "STU-482910",
+      "department": "Computer Science",
+      "phone": "+1-555-0192",
+      "createdAt": "2026-12-01T14:20:00+00:00"
+    },
+    {
+      "_id": { "$oid": "67a100000000000000000002" },
+      "fullName": "Marcus Vance",
+      "email": "security.admin@campus.edu",
+      "passwordHash": "<scrypt_salt>:<scrypt_hex_digest>",
+      "role": "admin",
+      "campusId": "ADM-1042",
+      "department": "Campus Security & Operations",
+      "phone": "+1-555-0100",
+      "createdAt": "2026-11-15T09:00:00+00:00"
+    }
+  ],
+  "items": [
+    {
+      "_id": { "$oid": "67a200000000000000000010" },
+      "reportCode": "LST-48219",
+      "userId": { "$oid": "67a100000000000000000001" },
+      "reportedBy": "67a100000000000000000001",
+      "reporterName": "Maya Lin",
+      "reporterEmail": "maya.lin@campus.edu",
+      "type": "lost",
+      "itemName": "Sony WH-1000XM5 Wireless Headphones",
+      "description": "Matte midnight blue over-ear headphones inside a soft charcoal zip case, left near study carrels on the 2nd floor.",
+      "category": "Electronics",
+      "imageUrl": "/api/uploads/9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d.jpg",
+      "imageMimeType": "image/jpeg",
+      "visualIntelligence": {
+        "primaryColor": "Midnight Blue",
+        "brandOrModel": "Sony WH-1000XM5",
+        "distinctiveMarks": ["Charcoal hard zip case", "Small scuff on left earcup hinge"],
+        "material": "Matte polymer & synthetic leather",
+        "visualSummary": "Midnight blue Sony WH-1000XM5 over-ear headphones with a charcoal travel case.",
+        "analyzedAt": "2026-12-08T16:05:12+00:00"
+      },
+      "imageEmbedding": [0.0142, -0.0381, 0.0914, "... (768 floats)"],
+      "textEmbedding": [0.0229, -0.0154, 0.0641, "... (768 floats)"],
+      "location": "Main Library Atrium",
+      "dropoffLocation": null,
+      "date": "2026-12-08",
+      "time": "15:30",
+      "hiddenDetail": "Blue astronomy club sticker tucked inside the case mesh pocket",
+      "status": "matched",
+      "createdAt": "2026-12-08T16:05:10+00:00",
+      "updatedAt": "2026-12-08T16:05:15+00:00"
+    },
+    {
+      "_id": { "$oid": "67a200000000000000000011" },
+      "reportCode": "FND-77104",
+      "userId": { "$oid": "67a100000000000000000002" },
+      "reportedBy": "67a100000000000000000002",
+      "reporterName": "Marcus Vance",
+      "reporterEmail": "security.admin@campus.edu",
+      "type": "found",
+      "itemName": "Dark Blue Sony Headphones in Travel Case",
+      "description": "Found on second-floor east oak study table near the glass overlook. Turned in to Campus Security Desk.",
+      "category": "Electronics",
+      "imageUrl": "/api/uploads/1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed.jpg",
+      "imageMimeType": "image/jpeg",
+      "visualIntelligence": {
+        "primaryColor": "Dark Navy Blue",
+        "brandOrModel": "Sony WH-1000XM5",
+        "distinctiveMarks": ["Charcoal zip case", "USB-C cable inside pocket"],
+        "material": "Matte polymer",
+        "visualSummary": "Dark blue Sony wireless headphones stored inside a charcoal zip case.",
+        "analyzedAt": "2026-12-08T16:40:02+00:00"
+      },
+      "imageEmbedding": [0.0151, -0.0376, 0.0898, "... (768 floats)"],
+      "textEmbedding": [0.0218, -0.0161, 0.0629, "... (768 floats)"],
+      "location": "Main Library Atrium",
+      "dropoffLocation": "Campus Security Desk — Main Hall",
+      "date": "2026-12-08",
+      "time": "16:15",
+      "hiddenDetail": "Blue circular astronomy sticker inside inner mesh pouch with braided USB-C cable",
+      "status": "matched",
+      "createdAt": "2026-12-08T16:40:00+00:00",
+      "updatedAt": "2026-12-08T16:40:05+00:00"
+    }
+  ],
+  "matches": [
+    {
+      "_id": { "$oid": "67a300000000000000000020" },
+      "lostItemId": { "$oid": "67a200000000000000000010" },
+      "foundItemId": { "$oid": "67a200000000000000000011" },
+      "imageSimilarityScore": 94.5,
+      "textSimilarityScore": 91.0,
+      "locationScore": 100.0,
+      "dateSimilarityScore": 96.0,
+      "overallMatchScore": 95,
+      "matchPercentage": 95,
+      "visualScore": 93,
+      "contextScore": 98,
+      "matchedAttributes": [
+        "Sony WH-1000XM5",
+        "Midnight blue matte finish",
+        "Charcoal zip travel case",
+        "Main Library Atrium same afternoon"
+      ],
+      "agentReasoning": "Visual embeddings, model silhouette, and identical library location within 45 minutes strongly indicate the same item.",
+      "status": "claim_initiated",
+      "createdAt": "2026-12-08T16:40:06+00:00"
+    }
+  ],
+  "claims": [
+    {
+      "_id": { "$oid": "67a400000000000000000030" },
+      "claimCode": "CLM-60412",
+      "userId": { "$oid": "67a100000000000000000001" },
+      "claimantId": "67a100000000000000000001",
+      "claimantName": "Maya Lin",
+      "claimantEmail": "maya.lin@campus.edu",
+      "matchId": { "$oid": "67a300000000000000000020" },
+      "lostItemId": { "$oid": "67a200000000000000000010" },
+      "foundItemId": { "$oid": "67a200000000000000000011" },
+      "questions": [
+        {
+          "id": "q-1",
+          "question": "Is there any small non-electronic item or sticker stored inside the travel case pocket?",
+          "answer": "Yes, a circular blue astronomy club sticker inside the mesh pocket along with my USB-C cable."
+        },
+        {
+          "id": "q-2",
+          "question": "Which area of the Main Library Atrium were you seated in before noticing the headphones were missing?",
+          "answer": "Second floor east oak tables overlooking the courtyard."
+        },
+        {
+          "id": "q-3",
+          "question": "Are there any subtle wear marks on the headband or earcups?",
+          "answer": "A small scuff near the left earcup swivel hinge."
+        }
+      ],
+      "aiConfidence": 97,
+      "aiAssessment": "Claimant accurately identified the hidden astronomy sticker inside the mesh pocket and matched the exact 2nd-floor east study table and hinge scuff.",
+      "verificationStatus": "verified",
+      "adminReviewStatus": "approved",
+      "status": "approved",
+      "adminNote": "Verified student ID STU-482910 at Campus Security Desk.",
+      "reviewedBy": "Marcus Vance",
+      "reviewedAt": "2026-12-08T18:10:00+00:00",
+      "createdAt": "2026-12-08T17:02:00+00:00",
+      "updatedAt": "2026-12-08T18:10:00+00:00"
+    }
+  ],
+  "notifications": [
+    {
+      "_id": { "$oid": "67a500000000000000000040" },
+      "userId": { "$oid": "67a100000000000000000001" },
+      "type": "claim_approved",
+      "title": "Ownership Approved (CLM-60412)",
+      "message": "Your claim for \"Dark Blue Sony Headphones in Travel Case\" was approved. Pick up at Campus Security Desk — Main Hall.",
+      "link": "/my-reports",
+      "isRead": false,
+      "createdAt": "2026-12-08T18:10:01+00:00"
+    }
+  ],
+  "recovery_records": [
+    {
+      "_id": { "$oid": "67a600000000000000000050" },
+      "recoveryCode": "REC-88341",
+      "itemId": { "$oid": "67a200000000000000000011" },
+      "claimId": { "$oid": "67a400000000000000000030" },
+      "verifiedOwnerId": { "$oid": "67a100000000000000000001" },
+      "adminId": { "$oid": "67a100000000000000000002" },
+      "handoverStatus": "handed_over",
+      "handoverLocation": "Campus Security Desk — Main Hall",
+      "notes": "Owner presented campus ID STU-482910 and signed release log.",
+      "recoveryTimestamp": "2026-12-08T18:10:00+00:00",
+      "updatedAt": "2026-12-08T18:22:00+00:00"
+    }
+  ]
+}

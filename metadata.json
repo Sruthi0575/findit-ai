@@ -1,0 +1,6 @@
+{
+  "name": "FindIt AI",
+  "description": "AI-powered campus Lost & Found platform featuring visual intelligence matching, multi-agent ownership verification, student reporting, and administrative claim management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
